@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caught: activity</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  main { max-width: 760px; margin: auto; padding: 28px 20px 80px; }
+  h1 { font-size: 30px; } h2 { font-size: 21px; } h3 { font-size: 16px; margin-top: 22px; }
+  main > section { margin-top: 36px; } .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .alert > :first-child { color: var(--red); font-weight: 600; } input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  input[type=file]:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; }
+  #log > h2 { margin-top: 32px; }
+  details { margin-top: 14px; } summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  summary::after { content: "+"; margin-left: auto; color: var(--soft); } details[open] > summary::after { content: "−"; }
+</style>
+<main>
+  <h1>What happened behind your back</h1>
+  <p class="soft">All of this is stored on this device only.</p>
+  <section id="sites"></section>
+  <section id="agent"></section>
+  <section>
+    <h2>Check another agent</h2>
+    <p class="soft">Open a log and see which sites it contacted and what it touched. The file is read here and not uploaded or saved.</p>
+    <ul>
+      <li><span>iPhone apps such as ChatGPT or Claude</span><span>Settings, Privacy &amp; Security, App Privacy Report, share button</span></li>
+      <li><span>Claude Code</span><span>a .jsonl file in ~/.claude/projects</span></li>
+    </ul>
+    <div class="bar"><input type="file" id="file"><label class="button main" for="file">Open a log file</label></div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+  <section><button id="clear">Delete everything Caught saved</button></section>
+</main>
+<script src="src/trackers.js"></script>
+<script src="src/card.js"></script>
+<script src="src/logs.js"></script>
+<script src="src/activity.js"></script>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caught</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { min-width: 320px; max-width: 480px; padding: 18px; margin: auto; }
+  h1 { font-size: 20px; } section + section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h2 { font-size: 16px; } button, .button { width: 100%; margin-top: 12px; }
+  [hidden] { display: none; } .watching { border-color: var(--red); color: var(--red); }
+</style>
+<section>
+  <div id="site"><h1>Looking at this page…</h1></div>
+  <button id="block" hidden></button>
+</section>
+<section>
+  <h2>Letting an AI agent use this browser?</h2>
+  <p class="soft" id="watchNote"></p>
+  <button id="watch"></button>
+  <a class="button" id="open" href="activity.html" target="_blank">See all activity</a>
+</section>
+<script src="src/trackers.js"></script>
+<script src="src/card.js"></script>
+<script src="src/popup.js"></script>
+</html>

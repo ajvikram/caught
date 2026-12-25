@@ -1,0 +1,12 @@
+{
+  "name": "caught",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/unit.test.js",
+    "test:browser": "node test/browser.mjs && node test/watch.mjs",
+    "package": "node tools/package.mjs"
+  }
+}
