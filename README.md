@@ -2,7 +2,7 @@
 
 You click "Reject all". Caught shows which trackers the site calls anyway, and can block them.
 
-![Caught's card on a made-up news site: "You said no. news.example still called 4 trackers."](store/1-caught.png)
+![On a made-up news site, someone clicks "Reject all". Caught's card says: "You said no. news.example still called 4 trackers." One click blocks them.](store/demo.gif)
 
 It also shows what an AI agent did in your browser: the sites it opened, the buttons it pressed, the forms it filled in, and the cookies it accepted for you.
 
