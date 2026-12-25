@@ -4,6 +4,8 @@ You click "Reject all". Caught shows which trackers the site calls anyway, and c
 
 ![On a made-up news site, someone clicks "Reject all". Caught's card says: "You said no. news.example still called 4 trackers." One click blocks them.](store/demo.gif)
 
+**[Install for Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/llikncceflbbbkecnicjhmhomknlifne)** or [try it in another browser](#try-it).
+
 It also shows what an AI agent did in your browser: the sites it opened, the buttons it pressed, the forms it filled in, and the cookies it accepted for you.
 
 Everything stays on your device. There is no account, no server and no telemetry.
@@ -43,7 +45,9 @@ The file is read on the page and is not uploaded or saved.
 
 ## Try it
 
-**Chrome, Edge, Brave:** open `chrome://extensions`, turn on Developer mode, choose Load unpacked and pick the `extension` folder.
+**Edge:** install it from the [Edge Add-ons store](https://microsoftedge.microsoft.com/addons/detail/llikncceflbbbkecnicjhmhomknlifne).
+
+**Chrome, Brave:** open `chrome://extensions`, turn on Developer mode, choose Load unpacked and pick the `extension` folder.
 
 **Firefox:** open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on and pick `extension/manifest.json`.
 
