@@ -20,7 +20,7 @@ Caught watches what the site does next and tells you in plain words:
 
 Block them with one click, only on that site. Undo it any time.
 
-Letting an AI agent use your browser? Turn on "Watch my agent" first. Afterwards you get a list of the sites it opened, the buttons it pressed, the form fields it filled in and the cookies it accepted for you. Field names only: what was typed is never recorded.
+Letting an AI agent use your browser? Turn on "Watch my agent" first. Afterwards you get a list of the sites it opened, the buttons it pressed, the form fields it filled in and the cookies it accepted for you. Field names only: what was typed is never recorded. If the browser itself reports that it is automated, Caught records without the switch.
 
 Everything stays on your device. No account, no server, no analytics.
 
