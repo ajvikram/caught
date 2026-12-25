@@ -43,7 +43,7 @@ Show people what happens in their browser against or beyond their choice: tracke
 
 ## Chrome: data use
 
-Local handling must be declared too. Tick **Web history** and **User activity**. Nothing is sent, sold, or used for anything other than the purpose above.
+Local handling must be declared too. Tick **Web history**, **User activity** and **Website content** (the names of buttons and form fields come from the page). Nothing is sent, sold, or used for anything other than the purpose above.
 
 ## Firefox
 
