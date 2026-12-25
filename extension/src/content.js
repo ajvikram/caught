@@ -23,7 +23,7 @@
 
   function addHit(hit) {
     // The browser still lists requests that it blocked.
-    if (blocked || Caught.siteOf(hit.host) === site) return;
+    if (blocked) return;
     if (!seenOnPage.has(hit.owner)) {
       seenOnPage.add(hit.owner);
       logAgent({ kind: "tracker", what: hit.owner });
@@ -34,7 +34,7 @@
     }
     if (hit.at < record.rejectedAt + GRACE_MS) return;
     const known = record.hits[hit.owner];
-    if (!known) record.hits[hit.owner] = { purpose: hit.purpose, hosts: [hit.host], toldNo: hit.toldNo, count: 1 };
+    if (!known) record.hits[hit.owner] = { purpose: hit.purpose, hosts: [hit.host], toldNo: hit.toldNo, own: Caught.siteOf(hit.host) === site || Caught.isOwn(hit.owner, site), count: 1 };
     else {
       known.count += 1;
       known.toldNo &&= hit.toldNo;
@@ -47,7 +47,7 @@
   function save() {
     if (blocked) return;
     ext.storage.local.set({ [storageKey]: record });
-    const ignored = Object.values(record.hits).filter((h) => !h.toldNo).length;
+    const ignored = Object.values(record.hits).filter(Caught.ignoredNo).length;
     send({ type: "badge", text: ignored ? String(ignored) : "" });
     if (ignored && !cardClosed && Date.now() - record.rejectedAt < CARD_WINDOW_MS) Caught.showCard(record, { onClose, onBlock });
   }
@@ -89,7 +89,7 @@
     record = stored[storageKey] ?? null;
     if (!record || blocked) return;
     if (Date.now() - record.rejectedAt < CARD_WINDOW_MS) finishCheck();
-    else if (Object.values(record.hits).some((h) => !h.toldNo)) save();
+    else if (Object.values(record.hits).some(Caught.ignoredNo)) save();
   }
 
   function blockingChanged(on) {

@@ -27,6 +27,9 @@ const pages = {
   "https://blank.test/": `<h1>Frame without an address</h1><iframe srcdoc="<p>We use cookies</p><button onclick=&quot;parent.postMessage(1,'*')&quot;>Reject all</button>"></iframe><script>onmessage=()=>setTimeout(()=>{${call(META)}},2600)</script>`,
   "https://swallows.test/": `<h1>Swallows clicks</h1>${banner(`setTimeout(()=>{${call(META)}},2600)`)}<script>addEventListener("click",(e)=>{e.stopImmediatePropagation();setTimeout(()=>{${call(META)}},2600)},true)</script>`,
   "https://invite.test/": `<h1>Lunch on Friday?</h1><div class="invite"><button>Decline</button></div><script>setTimeout(()=>{${call(META)}},2600)</script>`,
+  "https://paywall.test/": `<h1>Reject by paying</h1><div id="cookie-banner"><p>We use cookies.</p><button>Accept all</button><button onclick='setTimeout(()=>{${call(META)}},2600)'>Reject and subscribe</button></div>`,
+  "https://ya.ru/": `<h1>A company's own site</h1>${banner(`this.parentNode.remove();setTimeout(()=>{${call("https://mc.yandex.ru/watch/1")}},2600)`)}`,
+  "https://www.tiktok.com/": `<h1>A tracker at the site's own address</h1>${banner(`this.parentNode.remove();setTimeout(()=>{${call("https://analytics.tiktok.com/api/v2/pixel")}},2600)`)}`,
   "https://shop.test/": `<h1>Shop</h1><form action="https://pay.test/done"><label>City <input name="city"></label><label>Card number <input name="cc"></label><button>Pay now</button></form>`,
   "https://blocks.test/": `<h1>Never stops</h1>${banner(`setInterval(()=>{new Image().src="${META}&n="+Math.random()},500)`)}`,
   "https://other.test/": `<h1>Another site</h1><script>setInterval(()=>{new Image().src="${META}&n="+Math.random()},500)</script>`,
@@ -60,7 +63,7 @@ try {
     const record = (await saved(`site:${site}`))[`site:${site}`];
     return record && Object.fromEntries(Object.entries(record.hits).map(([owner, h]) => [owner, h.toldNo]));
   };
-  const reject = (page) => page.getByRole("button", { name: /reject all|decline/i });
+  const reject = (page) => page.getByRole("button", { name: /reject|decline/i });
 
   const checks = {
     "a site that ignores the No is caught, also on the next page": async () => {
@@ -100,6 +103,25 @@ try {
     "declining something else is not a cookie choice": async () => {
       const page = await open("https://invite.test/");
       assert.equal(await hitsAfter(page, "invite.test", reject(page)), undefined);
+    },
+    "rejecting by subscribing is not a plain No": async () => {
+      const page = await open("https://paywall.test/");
+      assert.equal(await hitsAfter(page, "paywall.test", reject(page)), undefined);
+    },
+    "a company's own tracker does not turn its site red": async () => {
+      const tiktok = await open("https://www.tiktok.com/");
+      await hitsAfter(tiktok, "tiktok.com", reject(tiktok));
+      assert.equal((await saved("site:tiktok.com"))["site:tiktok.com"].hits.TikTok.own, true);
+      const page = await open("https://ya.ru/");
+      await hitsAfter(page, "ya.ru", reject(page));
+      const badge = await worker.evaluate(async () => {
+        for (const { id } of await chrome.tabs.query({})) {
+          const status = await chrome.tabs.sendMessage(id, { type: "status" }).catch(() => null);
+          if (status?.site === "ya.ru") return chrome.action.getBadgeText({ tabId: id });
+        }
+      });
+      assert.equal(badge, "");
+      assert.equal((await saved("site:ya.ru"))["site:ya.ru"].hits["Yandex Metrica"].own, true);
     },
     "blocking stops one site's calls until it is undone": async () => {
       const page = await open("https://blocks.test/");

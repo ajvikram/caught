@@ -13,7 +13,7 @@ Everything stays on your device. There is no account, no server and no telemetry
 After you reject cookies, a small card appears:
 
 - **Red:** the site still called well-known trackers. You can share the result as a picture.
-- **Amber:** it called them, but passed on your No.
+- **Amber:** it called them, but passed on your No, or it called only its own company's tracker.
 - **Green:** no well-known tracker was called.
 
 ## Blocking
@@ -23,6 +23,8 @@ Choose **Block trackers here** on the red card or in the Caught popup. From then
 ## How it counts
 
 Requests already on their way when you click are ignored: only those that start more than two seconds later count. Caught keeps checking on the site's other pages.
+
+A button such as "Reject and subscribe" or "Reject and manage cookies" is not counted as a No.
 
 ## Watching an AI agent
 

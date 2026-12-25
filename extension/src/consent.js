@@ -24,6 +24,14 @@ globalThis.Caught ??= {};
     "(tout )?accepter", "j'accepte", "aceptar", "permitir", "aceitar", "accetta", "(alles )?(accepteren|toestaan)", "akkoord",
     "godkänn", "acceptera", "tillad", "accepter", "godta", "tillat", "hyväksy", "akceptuj", "zaakceptuj",
   ];
+  // "Reject and subscribe" has a price, and "Reject and manage" only opens the settings: neither is a plain No.
+  const WITH_STRINGS = new RegExp([
+    "manage", "customi[sz]e", "change", "learn more", "read more", "more info", "subscri", "\\bpay\\b",
+    "verwalten", "anpassen", "ändern", "widerruf", "mehr erfahren", "bezahl", "abb?on",
+    "gérer", "paramétr", "personnalis", "en savoir plus", "payer", "suscri", "gestion", "configur", "más info", "pagar",
+    "gerir", "gerenciar", "saiba mais", "assinar", "gestisci", "personalizza", "scopri", "beheren", "meer info",
+    "hantera", "prenumerera", "administrer", "więcej", "zarządzaj", "subskry",
+  ].join("|"), "iu");
   const startsWith = (words) => new RegExp(`^(?:${words.join("|")})`, "iu");
   const isNo = startsWith(NO);
   const isYes = startsWith(YES);
@@ -33,7 +41,7 @@ globalThis.Caught ??= {};
   Caught.readChoice = (label) => {
     const text = label.replace(/[’]/g, "'").replace(/\s+/g, " ").trim();
     if (!text || text.length > 60) return null;
-    if (isNo.test(text)) return "no";
+    if (isNo.test(text)) return WITH_STRINGS.test(text) ? null : "no";
     return isYes.test(text) ? "yes" : null;
   };
 

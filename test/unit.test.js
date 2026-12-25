@@ -6,7 +6,7 @@ import vm from "node:vm";
 for (const name of ["trackers", "consent", "card", "logs"]) {
   vm.runInThisContext(readFileSync(new URL(`../extension/src/${name}.js`, import.meta.url), "utf8"), { filename: `${name}.js` });
 }
-const { blockRules, matchTracker, siteOf, readChoice, verdict, readLog, readWatch } = globalThis.Caught;
+const { blockRules, matchTracker, siteOf, isOwn, readChoice, verdict, readLog, readWatch } = globalThis.Caught;
 const groupOf = (report, name) => report.groups.find((g) => g.name === name)?.items ?? [];
 
 test("known trackers are matched by domain and path", () => {
@@ -64,6 +64,18 @@ test("reject and accept buttons are told apart", () => {
   for (const neither of ["Manage options", "Settings", "Cookie policy", "Save choices", "Okta login", ""]) assert.equal(readChoice(neither), null, neither);
 });
 
+test("a button that rejects only on a condition, or opens settings, is not a No", () => {
+  for (const unclear of ["Reject and manage cookies", "Reject and subscribe", "Reject & pay", "Rifiuta e abbonati", "Refuser et s'abonner", "Ablehnen und abonnieren", "Rechazar y suscribirse",
+    "ablehnen, ändern oder widerrufen", "Odrzucam i chcę dowiedzieć się więcej"]) assert.equal(readChoice(unclear), null, unclear);
+  for (const no of ["Reject all and save settings", "Decline all optional cookies", "Deny Non-Essential", "Rejeitar cookies"]) assert.equal(readChoice(no), "no", no);
+});
+
+test("a company's own sites are recognised, sites with a similar name are not", () => {
+  for (const [owner, site] of [["Yandex Metrica", "ya.ru"], ["Yandex Metrica", "yandex.com.tr"], ["HubSpot", "hubspot.com"], ["Google Ads", "youtube.com"], ["Google Analytics", "google.co.uk"],
+    ["Meta", "instagram.com"]]) assert.equal(isOwn(owner, site), true, site);
+  for (const [owner, site] of [["Google Analytics", "hubspot.com"], ["HubSpot", "nothubspot.com"], ["Google Ads", "google-news.example"], ["Microsoft Ads", "office.co.uk"], ["Teads", "example.com"]]) assert.equal(isOwn(owner, site), false, site);
+});
+
 test("the verdict separates ignoring a No from passing it on", () => {
   const hit = (toldNo) => ({ purpose: "ads", hosts: ["x"], toldNo, count: 1 });
   assert.equal(verdict({ site: "a.com", hits: {} }).color, "green");
@@ -71,6 +83,16 @@ test("the verdict separates ignoring a No from passing it on", () => {
   const red = verdict({ site: "a.com", hits: { Google: hit(true), Meta: hit(false) } });
   assert.equal(red.color, "red");
   assert.match(red.title, /still called 1 tracker\./);
+});
+
+test("a company's own tracker is neither held against its site nor praised", () => {
+  const own = { purpose: "analytics", hosts: ["x"], toldNo: false, own: true, count: 1 };
+  const alone = verdict({ site: "ya.ru", hits: { "Yandex Metrica": own } });
+  assert.equal(alone.color, "amber");
+  assert.match(alone.title, /own tracker/);
+  const mixed = verdict({ site: "ya.ru", hits: { "Yandex Metrica": own, Meta: { ...own, own: false } } });
+  assert.equal(mixed.color, "red");
+  assert.match(mixed.title, /still called 1 tracker\./);
 });
 
 test("a Claude Code log is turned into what the agent touched", () => {

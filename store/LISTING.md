@@ -15,7 +15,7 @@ You click "Reject all" on a cookie banner. Then what?
 Caught watches what the site does next and tells you in plain words:
 
 - Red: the site still called well-known trackers. Caught names them.
-- Amber: it called them, but passed on your No.
+- Amber: it called them, but passed on your No, or it called only its own company's tracker.
 - Green: no well-known tracker was called.
 
 Block them with one click, only on that site. Undo it any time.

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Caught: Trackers After \"Reject All\"",
   "short_name": "Caught",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See and block the trackers a site still calls after you click \"Reject all\", and see what AI agents do in your browser.",
   "permissions": ["storage", "declarativeNetRequest"],
   "minimum_chrome_version": "119",

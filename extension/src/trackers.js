@@ -47,6 +47,24 @@ globalThis.Caught ??= {};
     ["Crazy Egg", "session recording", ["crazyegg.com"]],
   ];
 
+  // Sites of the companies above. A name that ends in a dot stands for every country's address.
+  const OWN_SITES = {
+    Google: ["google.", "youtube.com", "blogger.com", "android.com", "withgoogle.com"],
+    Meta: ["facebook.com", "instagram.com", "meta.com", "whatsapp.com", "threads.com", "messenger.com"],
+    Microsoft: ["microsoft.com", "bing.com", "msn.com", "live.com", "office.com", "outlook.com", "xbox.com"],
+    X: ["x.com", "twitter.com"],
+    LinkedIn: ["linkedin.com"],
+    Pinterest: ["pinterest."],
+    Snapchat: ["snapchat.com"],
+    Reddit: ["reddit.com"],
+    Amazon: ["amazon.", "imdb.com", "twitch.tv"],
+    Adobe: ["adobe.com"],
+    Quantcast: ["quantcast.com"],
+    Comscore: ["comscore.com"],
+    HubSpot: ["hubspot.com"],
+    Yandex: ["yandex.", "ya.ru"],
+  };
+
   const RULES = LIST.flatMap(([owner, purpose, places]) =>
     places.map((place) => {
       const slash = place.indexOf("/");
@@ -81,6 +99,10 @@ globalThis.Caught ??= {};
     if (!rule) return null;
     return { owner: rule.owner, purpose: rule.purpose, host: url.hostname, toldNo: carriesNo(url, rule.purpose) };
   };
+
+  // A company that measures its own site does not pass your visit to anyone else.
+  Caught.isOwn = (owner, site) =>
+    (OWN_SITES[owner.split(" ")[0]] ?? []).some((own) => (own.endsWith(".") ? site.startsWith(own) : site === own));
 
   // Browser rules that stop the given sites from calling any tracker on the list.
   // Addresses that are only partly tracking, such as facebook.com/tr, get a rule of their own.
